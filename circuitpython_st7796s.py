@@ -1,22 +1,17 @@
-# SPDX-FileCopyrightText: 2023 DJDevon3 with OpenAI ChatGPT 3.5
+# SPDX-FileCopyrightText: 2026 DJDevon3
 # SPDX-License-Identifier: MIT
-# Circuit Python Driver for ST7796S display
-# https://help.openai.com/en/articles/6825453-chatgpt-release-notes
-# https://chat.openai.com/share/22db9572-8ad6-4dfc-8b97-43f60afc2ef3
+# Circuit Python Driver for ST7796S TFT display
+# Updated for Circuit Python 11.0
+
+# imports
+from busdisplay import BusDisplay
 
 try:
-    # used for typing only
-    from typing import Any
+    import typing
+
+    from fourwire import FourWire
 except ImportError:
     pass
-
-# Support both 8.x.x and 9.x.x. Change when 8.x.x is discontinued as a stable release.
-try:
-    from fourwire import FourWire
-    from busdisplay import BusDisplay
-except ImportError:
-    from displayio import FourWire
-    from displayio import Display as BusDisplay
 
 # Landscape Mode
 _INIT_SEQUENCE = bytearray(
@@ -25,7 +20,6 @@ _INIT_SEQUENCE = bytearray(
     b"\x3A\x81\x55\x0A"  # Set color mode to 16 bits per pixel and Delay 10ms
     b"\x29\x80\x01"  # Display on and Delay 500ms
 )
-
 
 # pylint: disable=too-few-public-methods
 class ST7796S(BusDisplay):
